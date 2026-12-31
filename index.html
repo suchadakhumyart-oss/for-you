@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>For Papa Kong ✨</title>
+    <title>For Papa Kong 🧸🎆</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         * {
@@ -14,9 +14,9 @@
             -webkit-tap-highlight-color: transparent;
         }
         body {
-            background: radial-gradient(circle at center, #2b1055 0%, #120428 60%, #070112 100%);
-            color: #ffffff;
-            font-family: 'Prompt', sans-serif;
+            background: linear-gradient(180deg, #1b1448 0%, #3a236e 55%, #5c378c 100%);
+            color: #4a3b5c;
+            font-family: 'Mali', cursive, sans-serif;
             height: 100vh;
             overflow: hidden;
             display: flex;
@@ -27,150 +27,164 @@
             cursor: pointer;
             position: relative;
         }
-        .stars {
+        canvas#fireworks {
             position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             pointer-events: none;
             z-index: 1;
         }
-        .star {
+        .cloud {
             position: absolute;
-            background: white;
-            border-radius: 50%;
-            animation: twinkle var(--duration) infinite ease-in-out;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 50px;
+            pointer-events: none;
+            z-index: 2;
         }
-        @keyframes twinkle {
-            0%, 100% { opacity: 0.2; transform: scale(0.8); }
-            50% { opacity: 1; transform: scale(1.2); }
-        }
-        .container {
+        .card {
             z-index: 10;
-            padding: 25px;
-            max-width: 90%;
-            transition: opacity 0.5s ease, transform 0.5s ease;
+            background: rgba(255, 250, 253, 0.94);
+            border: 4px solid #ffb7d5;
+            border-radius: 32px;
+            padding: 30px 24px;
+            width: 88%;
+            max-width: 380px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25), 0 0 25px rgba(255, 183, 213, 0.5);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+            position: relative;
         }
-        .fade-out {
-            opacity: 0;
-            transform: translateY(-15px);
+        .card.pop {
+            transform: scale(0.92);
+            opacity: 0.4;
         }
-        .heart-glow {
-            font-size: 65px;
-            margin-bottom: 15px;
+        .cute-badge {
             display: inline-block;
-            filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.8));
-            animation: heartbeat 1.5s infinite;
+            background: #ffe3ef;
+            color: #d64580;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 5px 16px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+            border: 2px dashed #ff9ec5;
         }
-        @keyframes heartbeat {
-            0%, 100% { transform: scale(1); }
-            25% { transform: scale(1.12); }
-            50% { transform: scale(1); }
-            75% { transform: scale(1.08); }
+        .cartoon-box {
+            margin: 6px auto 14px;
+            animation: bounce 2s infinite ease-in-out;
         }
-        .sub-text {
-            font-size: 16px;
-            font-weight: 300;
-            color: #e0c3fc;
-            margin-bottom: 12px;
-            letter-spacing: 0.5px;
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+        .icon-big {
+            font-size: 62px;
+            line-height: 1.1;
+            display: block;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
         }
         .main-text {
-            font-size: 30px;
+            font-size: 23px;
             font-weight: 700;
-            color: #ffd700;
-            line-height: 1.45;
-            text-shadow: 0 0 15px rgba(255, 215, 0, 0.7), 0 0 30px rgba(255, 165, 0, 0.4);
+            color: #4a2c5e;
+            line-height: 1.55;
+            margin-bottom: 8px;
+        }
+        .highlight {
+            color: #e8437f;
         }
         .tap-hint {
             position: absolute;
-            bottom: 45px;
+            bottom: 38px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(4px);
+            padding: 8px 20px;
+            border-radius: 25px;
             font-size: 14px;
-            font-weight: 300;
-            color: rgba(255, 255, 255, 0.6);
+            font-weight: 600;
+            color: #fff5fa;
             z-index: 10;
-            animation: pulse 2s infinite;
+            animation: pulse 1.8s infinite;
         }
         @keyframes pulse {
-            0%, 100% { opacity: 0.4; }
-            50% { opacity: 1; }
+            0%, 100% { transform: scale(1); opacity: 0.85; }
+            50% { transform: scale(1.06); opacity: 1; }
         }
-        .floating-heart {
+        .floating-sticker {
             position: absolute;
-            font-size: 22px;
+            font-size: 26px;
             pointer-events: none;
             z-index: 20;
-            animation: floatUp 1.5s ease-out forwards;
+            animation: floatUp 1.2s ease-out forwards;
         }
         @keyframes floatUp {
-            0% { transform: translateY(0) scale(0.8); opacity: 1; }
-            100% { transform: translateY(-120px) scale(1.5); opacity: 0; }
+            0% { transform: translateY(0) scale(0.7); opacity: 1; }
+            100% { transform: translateY(-100px) scale(1.4); opacity: 0; }
         }
     </style>
 </head>
-<body onclick="nextSlide(event)">
+<body onclick="handleTap(event)">
 
-    <div class="stars" id="stars"></div>
+    <canvas id="fireworks"></canvas>
 
-    <div class="container" id="content">
-        <div class="heart-glow" id="icon">✨</div>
-        <div class="sub-text" id="subText">ส่งท้ายปี 2026</div>
-        <div class="main-text" id="mainText">ดีใจที่ได้รู้จัก<br>และมีพี่ก้องเข้ามาในชีวิตนะ</div>
+    <!-- ก้อนเมฆการ์ตูนตกแต่ง -->
+    <div class="cloud" style="width: 140px; height: 45px; top: 10%; left: -20px;"></div>
+    <div class="cloud" style="width: 180px; height: 55px; top: 18%; right: -30px;"></div>
+
+    <div class="card" id="card">
+        <div class="cute-badge" id="subText">✨ ส่งท้ายปี 2026 ✨</div>
+        <div class="cartoon-box">
+            <span class="icon-big" id="icon">🧸💖</span>
+        </div>
+        <div class="main-text" id="mainText">
+            ดีใจที่ได้รู้จัก<br>และมี<span class="highlight">พี่ก้อง</span>เข้ามาในชีวิตนะ
+        </div>
     </div>
 
-    <div class="tap-hint" id="hint">แตะหน้าจอเพื่อไปต่อ ✨</div>
+    <div class="tap-hint" id="hint">👆 แตะหน้าจอเพื่อจุดพลุ & ไปต่อ 🎆</div>
 
     <script>
-        const starsContainer = document.getElementById('stars');
-        for (let i = 0; i < 70; i++) {
-            const star = document.createElement('div');
-            star.className = 'star';
-            star.style.left = Math.random() * 100 + '%';
-            star.style.top = Math.random() * 100 + '%';
-            const size = Math.random() * 2.5 + 1 + 'px';
-            star.style.width = size;
-            star.style.height = size;
-            star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
-            starsContainer.appendChild(star);
-        }
-
         const slides = [
             {
-                icon: "✨",
-                sub: "ส่งท้ายปี 2026",
-                main: "ดีใจที่ได้รู้จัก<br>และมีพี่ก้องเข้ามาในชีวิตนะ"
+                sub: "✨ ส่งท้ายปี 2026 ✨",
+                icon: "🧸💖",
+                main: "ดีใจที่ได้รู้จัก<br>และมี<span class='highlight'>พี่ก้อง</span>เข้ามาในชีวิตนะ"
             },
             {
-                icon: "🔋",
-                sub: "รู้ไหมว่า...",
-                main: "แค่ได้อยู่ใกล้ๆ พี่ก้อง<br>แอนก็เหมือนได้ชาร์จแบตแล้ว"
+                sub: "🔋 พลังบวกของแอน 🔋",
+                icon: "🐻‍❄️🫂",
+                main: "แค่ได้อยู่ใกล้ๆ พี่ก้อง<br>แอนก็เหมือนได้<span class='highlight'>ชาร์จแบต</span>แล้ว"
             },
             {
-                icon: "🤍",
-                sub: "ขอบคุณนะคะ",
-                main: "ที่ตั้งใจทำงานหนัก<br>และเป็นพื้นที่สบายใจให้กันเสมอ"
+                sub: "🌷 ขอบคุณนะคะ 🌷",
+                icon: "🐰🎀",
+                main: "ที่คอยเป็นรอยยิ้ม<br>และเป็น<span class='highlight'>พื้นที่สบายใจ</span>ให้กันเสมอ"
             },
             {
-                icon: "🌟",
-                sub: "ปี 2027 ที่กำลังจะถึงนี้",
-                main: "ขอให้พี่ก้องงานปัง เฮงๆ<br>และมีรอยยิ้มเยอะๆ ในทุกวัน"
+                sub: "🌟 ปีใหม่ 2027 นี้ 🌟",
+                icon: "🍀✨",
+                main: "ขอให้พี่ก้องเฮงๆ ปังๆ<br>มีความสุขและ<span class='highlight'>ยิ้มเยอะๆ</span> ในทุกวัน"
             },
             {
-                icon: "🥰",
-                sub: "Happy New Year 2027",
-                main: "สวัสดีปีใหม่นะคะ<br>ป๊ะป๋าก้องคนเก่ง 🤍✨"
+                sub: "🎆 Happy New Year 2027 🎆",
+                icon: "🥳🎉",
+                main: "สวัสดีปีใหม่นะคะ<br><span class='highlight'>ป๊ะป๋าก้อง</span>คนเก่ง 🤍✨"
             }
         ];
 
         let currentIndex = 0;
         let isAnimating = false;
 
-        function nextSlide(e) {
-            createHeart(e.clientX, e.clientY);
+        function handleTap(e) {
+            spawnSticker(e.clientX, e.clientY);
+            launchFirework(e.clientX, e.clientY);
 
             if (isAnimating) return;
             isAnimating = true;
 
-            const content = document.getElementById('content');
-            content.classList.add('fade-out');
+            const card = document.getElementById('card');
+            card.classList.add('pop');
 
             setTimeout(() => {
                 currentIndex++;
@@ -178,31 +192,96 @@
                     currentIndex = 0;
                 }
 
-                document.getElementById('icon').innerText = slides[currentIndex].icon;
                 document.getElementById('subText').innerText = slides[currentIndex].sub;
+                document.getElementById('icon').innerText = slides[currentIndex].icon;
                 document.getElementById('mainText').innerHTML = slides[currentIndex].main;
 
                 if (currentIndex === slides.length - 1) {
-                    document.getElementById('hint').innerText = "แตะเพื่อดูอีกรอบ 💫";
+                    document.getElementById('hint').innerText = "🎆 แตะรัวๆ เพื่อจุดพลุฉลองเลย! 🎆";
+                    for (let i = 0; i < 4; i++) {
+                        setTimeout(() => {
+                            launchFirework(
+                                Math.random() * window.innerWidth,
+                                Math.random() * (window.innerHeight * 0.5)
+                            );
+                        }, i * 250);
+                    }
                 } else {
-                    document.getElementById('hint').innerText = "แตะหน้าจอเพื่อไปต่อ ✨";
+                    document.getElementById('hint').innerText = "👆 แตะหน้าจอเพื่อจุดพลุ & ไปต่อ 🎆";
                 }
 
-                content.classList.remove('fade-out');
+                card.classList.remove('pop');
                 isAnimating = false;
-            }, 400);
+            }, 280);
         }
 
-        function createHeart(x, y) {
-            const heart = document.createElement('div');
-            heart.className = 'floating-heart';
-            const emojis = ['💖', '✨', '💛', '🥰', '🤍'];
-            heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
-            heart.style.left = (x - 10) + 'px';
-            heart.style.top = (y - 10) + 'px';
-            document.body.appendChild(heart);
-            setTimeout(() => heart.remove(), 1500);
+        function spawnSticker(x, y) {
+            const sticker = document.createElement('div');
+            sticker.className = 'floating-sticker';
+            const icons = ['💖', '✨', '🌸', '🧸', '🎆', '💛'];
+            sticker.innerText = icons[Math.floor(Math.random() * icons.length)];
+            sticker.style.left = (x - 14) + 'px';
+            sticker.style.top = (y - 14) + 'px';
+            document.body.appendChild(sticker);
+            setTimeout(() => sticker.remove(), 1200);
         }
-    </script>
-</body>
-</html>
+
+        // ระบบพลุ Fireworks Animation
+        const canvas = document.getElementById('fireworks');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const colors = ['#ff7eb9', '#ff65a3', '#7afcff', '#feff9c', '#fff740', '#ffd700', '#c3f584'];
+
+        function launchFirework(x, y) {
+            const count = 36;
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 / count) * i;
+                const speed = Math.random() * 4 + 1.8;
+                particles.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    color: color,
+                    size: Math.random() * 3 + 2
+                });
+            }
+        }
+
+        function animateFireworks() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.05; // แรงโน้มถ่วงให้พลุย้อยลงสวยๆ
+                p.alpha -= 0.018;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                } else {
+                    ctx.save();
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+            requestAnimationFrame(animateFireworks);
+        }
+        animateFireworks();
+
+        // จุดพลุอัตโนมัติเป็นระยะๆ
+        

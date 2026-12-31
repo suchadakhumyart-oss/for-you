@@ -38,9 +38,9 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:2}
 .box{width:92%;max-width:360px;animation:u .8s ease-out}
 @keyframes u{from{transform:scaleY(.1);opacity:0}to{transform:scaleY(1);opacity:1}}
 .rod{height:18px;background:linear-gradient(90deg,#b07d3b,#e6b873,#b07d3b);border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,.4)}
-.pap{background:#f7e4c6;color:#4a3219;padding:22px 20px;margin:0 10px;text-align:left;font-size:16px;line-height:1.85;max-height:54vh;overflow-y:auto;box-shadow:inset 0 0 20px rgba(160,110,50,.2)}
+.pap{background:#f7e4c6;color:#4a3219;padding:22px 18px;margin:0 10px;text-align:left;font-size:15.5px;line-height:1.85;max-height:55vh;overflow-y:auto;box-shadow:inset 0 0 20px rgba(160,110,50,.2)}
 .pap h3{color:#b5442a;font-size:19px;margin-bottom:10px}
-.pap p{margin-bottom:12px}
+.pap p{margin-bottom:14px}
 .btn-re{margin-top:16px;padding:8px 20px;border-radius:20px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:#fff;font-size:14px;cursor:pointer}
 </style>
 </head>
@@ -51,12 +51,12 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:2}
 <div class="scr" id="p2" onclick="go(3)"><div class="s1">Happy New Year</div><div class="s2">2027</div><div class="s3">สวัสดีปีใหม่นะคะพี่ก้อง 🎆</div><div class="hint">แตะหน้าจอเพื่อไปต่อ ✨</div></div>
 <div class="scr" id="p3" onclick="go(4)"><div class="ht">🤍</div><div class="gs">ปี 2026 ที่ผ่านมา</div><div class="gb">ดีใจที่ได้<br>มารู้จักกันนะคะ</div><div class="hint">แตะหน้าจอเพื่อไปต่อ ✨</div></div>
 <div class="scr" id="p4" onclick="fp()"><div class="top" style="font-size:20px;color:#ffe66d">แตะเพื่อจุดพลุฉลองเลย 🎉</div><div class="pw"><div class="rim"></div><div class="cone"></div><div class="line" id="ln"></div><div class="knob"></div></div><div class="hint">👆 แตะที่ปุ่มสีทองเลย ✨</div></div>
-<div class="scr" id="p5"><div class="top" style="font-size:18px;margin-bottom:12px;color:#ffd166">มีจดหมายมาด้วยนะ 💌</div><div class="box"><div class="rod"></div><div class="pap"><h3>ถึง พี่ก้อง 🤍</h3><p>สวัสดีปีใหม่นะคะพี่ก้อง ขอบคุณสำหรับช่วงเวลาดีๆ ในปี 2026 ที่ผ่านมา ดีใจที่ได้มารู้จักกันนะคะ</p><p>ขอให้ปี 2027 นี้เป็นปีที่ดีและใจดีกับพี่ก้องมากๆ งานราบรื่น ไม่เหนื่อยจนเกินไป มีเวลาพักผ่อนเยอะๆ สุขภาพแข็งแรง</p><p>และขอให้เดินทางปลอดภัยตลอดทริป เที่ยวให้สนุกและมีความสุขในทุกๆ วันนะคะ ✨</p></div><div class="rod"></div></div><div class="hint" style="margin-top:12px">👇 เลื่อนขึ้น-ลงในจดหมายเพื่ออ่านต่อ</div><button class="btn-re" onclick="go(1)">ดูอีกรอบ 💫</button></div>
+<div class="scr" id="p5"><div class="top" style="font-size:18px;margin-bottom:12px;color:#ffd166">มีจดหมายมาด้วยนะ 💌</div><div class="box"><div class="rod"></div><div class="pap"><h3>ถึง พี่ก้อง 🤍</h3><p>สวัสดีปีใหม่นะคะพี่ก้อง<br>ขอบคุณสำหรับช่วงเวลาดีๆ<br>ในปี 2026 ที่ผ่านมา<br>ดีใจที่ได้มารู้จักกันนะคะ</p><p>ขอให้ปีนี้เป็นปีที่ดี<br>การงานราบรื่น สุขภาพแข็งแรง<br>สมหวังในสิ่งที่ตั้งใจ<br>ถึงจะไม่ได้อยู่ข้ามปีด้วยกัน<br>แต่ก็แอบคิดถึงอยู่นะคะ<br>เดินทางปลอดภัยตลอดทริป<br>ปีใหม่นี้นะคะ 😍✨</p></div><div class="rod"></div></div><div class="hint" style="margin-top:12px">👇 เลื่อนขึ้น-ลงในจดหมายเพื่ออ่านต่อ</div><button class="btn-re" onclick="go(1)">ดูอีกรอบ 💫</button></div>
 <script>
 let ac=null,mt=false,tmr=null,ni=0;
-const ml=[[523.3,300],[659.3,300],[587.3,300],[523.3,300],[587.3,450],[659.3,450],[587.3,300],[523.3,300],[493.9,300],[440,300],[493.9,450],[523.3,450],[493.9,300],[440,300],[392,300],[349.2,300],[392,450],[440,450],[392,300],[349.2,300],[329.6,300],[293.7,300],[329.6,450],[261.6,900]];
-function pt(f,d){if(mt||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.16,ac.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d/1e3);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d/1e3+.05)}
-function sm(){if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();if(tmr)return;(function st(){const[f,d]=ml[ni%ml.length];pt(f,d*1.3);ni++;tmr=setTimeout(st,d)})()}
+const ml=[[523.3,380],[659.3,380],[587.3,380],[523.3,380],[587.3,550],[659.3,550],[587.3,380],[523.3,380],[493.9,380],[440,380],[493.9,550],[523.3,550],[493.9,380],[440,380],[392,380],[349.2,380],[392,550],[440,550],[392,380],[349.2,380],[329.6,380],[293.7,380],[329.6,550],[261.6,1100]];
+function pt(f,d){if(mt||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.15,ac.currentTime+.03);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d/1e3);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d/1e3+.05)}
+function sm(){if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();if(tmr)return;(function st(){const[f,d]=ml[ni%ml.length];pt(f,d*1.4);ni++;tmr=setTimeout(st,d)})()}
 function tm(){mt=!mt;document.getElementById('mb').innerText=mt?'🔇':'🔊';if(!mt)sm()}
 const cv=document.getElementById('fx'),cx=cv.getContext('2d');let ps=[],af=false;
 function rz(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',rz);rz();

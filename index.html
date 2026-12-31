@@ -13,7 +13,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:2}
 .scr{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;z-index:10;opacity:0;pointer-events:none;transition:opacity .4s}
 .scr.on{opacity:1;pointer-events:auto}
 .top{font-size:24px;font-weight:700;margin-bottom:24px;text-shadow:0 0 12px rgba(255,255,255,.5)}
-.cal{width:230px;height:270px;background:#fff9eb;border-radius:18px;box-shadow:0 15px 35px rgba(0,0,0,.5);overflow:hidden;color:#333;touch-action:none;transition:transform .4s,opacity .4s}
+.cal{width:230px;height:270px;background:#fff9eb;border-radius:18px;box-shadow:0 15px 35px rgba(0,0,0,.5);overflow:hidden;color:#333;cursor:pointer;transition:transform .45s,opacity .45s}
 .cal.torn{transform:translateY(140px) rotate(12deg);opacity:0}
 .ctop{height:58px;background:#e63946;display:flex;justify-content:space-around;align-items:center}
 .ring{width:14px;height:26px;background:#ddd;border-radius:8px;border:2px solid #999;margin-top:-18px}
@@ -21,19 +21,19 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:2}
 .cd{font-size:88px;font-weight:700;line-height:1.05;color:#2b2d42}
 .cs{font-size:15px;color:#666;margin-top:2px}
 .cn{font-size:15px;color:#e63946;font-weight:700;margin-top:6px}
-.hint{margin-top:26px;font-size:14px;color:rgba(255,255,255,.8);animation:p 1.8s infinite}
+.hint{margin-top:26px;font-size:14px;color:rgba(255,255,255,.85);animation:p 1.8s infinite}
 @keyframes p{0%,100%{opacity:.5}50%{opacity:1}}
 .s1{font-size:38px;font-weight:700;color:#ffe66d;text-shadow:0 0 15px #ff9f1c}
 .s2{font-size:74px;font-weight:700;letter-spacing:4px;color:#fff7ae;text-shadow:0 0 20px #ffd700,0 0 40px #ff6b00;margin:8px 0 14px}
 .s3{font-size:22px;font-weight:700}
 .ht{font-size:58px;margin-bottom:14px;animation:b 1.4s infinite}
 @keyframes b{0%,100%{transform:scale(1)}30%{transform:scale(1.15)}}
-.gs{font-size:16px;color:#e0c3fc;margin-bottom:8px}
-.gb{font-size:28px;font-weight:700;color:#ffd700;line-height:1.45;text-shadow:0 0 20px rgba(255,215,0,.8)}
-.pw{height:280px;display:flex;flex-direction:column;align-items:center;touch-action:none}
+.gs{font-size:16px;color:#e0c3fc;margin-bottom:10px}
+.gb{font-size:28px;font-weight:700;color:#ffd700;line-height:1.5;text-shadow:0 0 20px rgba(255,215,0,.8)}
+.pw{height:260px;display:flex;flex-direction:column;align-items:center;cursor:pointer}
 .cone{width:0;height:0;border-left:42px solid transparent;border-right:42px solid transparent;border-top:125px solid #ff5d8f;border-radius:12px}
-.line{width:4px;height:55px;background:#ffe66d}
-.knob{width:28px;height:28px;border-radius:50%;background:#ffd700;border:3px solid #fff;box-shadow:0 0 12px #ffd700}
+.line{width:4px;height:55px;background:#ffe66d;transition:height .2s}
+.knob{width:30px;height:30px;border-radius:50%;background:#ffd700;border:3px solid #fff;box-shadow:0 0 14px #ffd700;animation:p 1.2s infinite}
 .box{width:92%;max-width:350px;animation:u .8s ease-out}
 @keyframes u{from{transform:scaleY(.1);opacity:0}to{transform:scaleY(1);opacity:1}}
 .rod{height:18px;background:linear-gradient(90deg,#b07d3b,#e6b873,#b07d3b);border-radius:10px}
@@ -44,33 +44,26 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:2}
 <body>
 <button class="mute" id="mb" onclick="tm()">🔊</button>
 <canvas id="fx"></canvas>
-<div class="scr on" id="p1"><div class="top">มีอะไรอยากให้ดู...</div><div class="cal" id="cal"><div class="ctop"><div class="ring"></div><div class="ring"></div></div><div class="cm">มกราคม 2027</div><div class="cd">1</div><div class="cs">วันศุกร์</div><div class="cn">ปีใหม่แล้วนะคะ ✨</div></div><div class="hint">🔊 เปิดเสียงด้วยนะ แล้วรูดฉีกปฏิทินลงมาเลย</div></div>
-<div class="scr" id="p2" onclick="go(3)"><div class="s1">Happy New Year</div><div class="s2">2027</div><div class="s3">สวัสดีปีใหม่นะคะพี่ก้อง 🎆</div><div class="hint">แตะเพื่อไปต่อ ✨</div></div>
-<div class="scr" id="p3" onclick="go(4)"><div class="ht">🤍</div><div class="gs">ปี 2026 ที่ผ่านมา</div><div class="gb">ดีใจที่ได้มารู้จักกันนะคะ</div><div class="hint">แตะเพื่อไปต่อ ✨</div></div>
-<div class="scr" id="p4"><div class="top" style="font-size:20px;color:#ffe66d">ดึงเชือกลงมาเลย 🎉</div><div class="pw" id="pw"><div class="cone"></div><div class="line" id="ln"></div><div class="knob"></div></div><div class="hint">👇 ลากปุ่มสีทองลงมา (หรือแตะ)</div></div>
+<div class="scr on" id="p1" onclick="tc()"><div class="top">มีอะไรอยากให้ดู...</div><div class="cal" id="cal"><div class="ctop"><div class="ring"></div><div class="ring"></div></div><div class="cm">มกราคม 2027</div><div class="cd">1</div><div class="cs">วันศุกร์</div><div class="cn">ปีใหม่แล้วนะคะ ✨</div></div><div class="hint">🔊 แตะที่ปฏิทินเพื่อเปิดดูเลย ✨</div></div>
+<div class="scr" id="p2" onclick="go(3)"><div class="s1">Happy New Year</div><div class="s2">2027</div><div class="s3">สวัสดีปีใหม่นะคะพี่ก้อง 🎆</div><div class="hint">แตะหน้าจอเพื่อไปต่อ ✨</div></div>
+<div class="scr" id="p3" onclick="go(4)"><div class="ht">🤍</div><div class="gs">ปี 2026 ที่ผ่านมา</div><div class="gb">ดีใจที่ได้<br>มารู้จักกันนะคะ</div><div class="hint">แตะหน้าจอเพื่อไปต่อ ✨</div></div>
+<div class="scr" id="p4" onclick="fp()"><div class="top" style="font-size:20px;color:#ffe66d">แตะเพื่อจุดพลุฉลองเลย 🎉</div><div class="pw" id="pw"><div class="cone"></div><div class="line" id="ln"></div><div class="knob"></div></div><div class="hint">👆 แตะที่ปุ่มสีทองเลย ✨</div></div>
 <div class="scr" id="p5" onclick="go(1)"><div class="top" style="font-size:18px;margin-bottom:12px;color:#ffd166">มีจดหมายมาด้วยนะ 💌</div><div class="box"><div class="rod"></div><div class="pap"><h3>ถึง พี่ก้อง 🤍</h3><p>สวัสดีปีใหม่นะคะพี่ก้อง ขอให้ปีนี้เป็นปีที่ดี งานราบรื่น สุขภาพแข็งแรง เดินทางปลอดภัยตลอดทริปนะคะ ✨</p></div><div class="rod"></div></div><div class="hint">แตะเพื่อดูอีกรอบ 💫</div></div>
 <script>
 let ac=null,mt=false,tmr=null,ni=0;
-const ml=[[261.6,500],[349.2,750],[349.2,250],[349.2,500],[440,500],[392,750],[349.2,250],[392,500],[440,500],[349.2,750],[349.2,250],[440,500],[523.3,500],[587.3,1200],[587.3,400],[523.3,750],[440,250],[440,500],[349.2,500],[392,750],[349.2,250],[392,500],[440,500],[349.2,750],[293.7,250],[293.7,500],[261.6,500],[349.2,1200]];
-function pt(f,d){if(mt||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.14,ac.currentTime+.03);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d/1e3);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d/1e3+.05)}
-function sm(){if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();if(tmr)return;(function st(){const[f,d]=ml[ni%ml.length];pt(f,d*1.15);ni++;tmr=setTimeout(st,d)})()}
+const ml=[[261.6,320],[329.6,320],[392,320],[523.3,640],[587.3,320],[523.3,320],[440,320],[392,640],[440,320],[523.3,320],[440,320],[392,320],[329.6,320],[261.6,320],[293.7,900],[293.7,320],[349.2,320],[440,320],[587.3,640],[659.3,320],[587.3,320],[523.3,320],[440,640],[392,320],[440,320],[392,320],[329.6,320],[293.7,320],[329.6,320],[261.6,1000]];
+function pt(f,d){if(mt||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.15,ac.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d/1e3);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d/1e3+.05)}
+function sm(){if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();if(tmr)return;(function st(){const[f,d]=ml[ni%ml.length];pt(f,d*1.25);ni++;tmr=setTimeout(st,d)})()}
 function tm(){mt=!mt;document.getElementById('mb').innerText=mt?'🔇':'🔊';if(!mt)sm()}
 const cv=document.getElementById('fx'),cx=cv.getContext('2d');let ps=[],af=false;
 function rz(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',rz);rz();
 function bm(x,y,cf=false){const cs=['#ffd700','#ff6b6b','#4ecdc4','#ffe66d','#ff9ff3','#54a0ff','#fff'];for(let i=0;i<(cf?70:42);i++){const a=Math.random()*6.28,sp=Math.random()*(cf?7:4.5)+1.5;ps.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-(cf?2:0),a:1,c:cs[i%cs.length],s:cf?6:3,cf})}}
 (function lp(){cx.clearRect(0,0,cv.width,cv.height);for(let i=ps.length-1;i>=0;i--){let p=ps[i];p.x+=p.vx;p.y+=p.vy;p.vy+=p.cf?.12:.05;p.a-=.016;if(p.a<=0)ps.splice(i,1);else{cx.globalAlpha=p.a;cx.fillStyle=p.c;cx.beginPath();p.cf?cx.fillRect(p.x,p.y,p.s,p.s*1.5):cx.arc(p.x,p.y,p.s,0,7);cx.fill()}}requestAnimationFrame(lp)})();
 setInterval(()=>{if(af)bm(Math.random()*cv.width*.8+cv.width*.1,Math.random()*cv.height*.45+40)},1100);
-function go(n){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));document.getElementById('p'+n).classList.add('on');af=(n===2||n===3);if(n===2){bm(cv.width*.3,cv.height*.3);setTimeout(()=>bm(cv.width*.7,cv.height*.25),300)}if(n===1){document.getElementById('cal').classList.remove('torn');document.getElementById('ln').style.height='55px'}}
-const cal=document.getElementById('cal');let sy=0;
-cal.addEventListener('touchstart',e=>{sy=e.touches[0].clientY;sm()});
-cal.addEventListener('touchmove',e=>{if(e.touches[0].clientY-sy>30)tc()});
-cal.addEventListener('click',()=>{sm();tc()});
-function tc(){if(cal.classList.contains('torn'))return;cal.classList.add('torn');setTimeout(()=>go(2),400)}
-const pw=document.getElementById('pw'),ln=document.getElementById('ln');let py=0,pp=false;
-pw.addEventListener('touchstart',e=>{py=e.touches[0].clientY;pp=false});
-pw.addEventListener('touchmove',e=>{let d=Math.max(0,e.touches[0].clientY-py);ln.style.height=(55+Math.min(d,80))+'px';if(d>45&&!pp)fp()});
-pw.addEventListener('click',fp);
-function fp(){if(pp)return;pp=true;ln.style.height='125px';pt(587.3,350);bm(cv.width/2,cv.height*.42,true);setTimeout(()=>go(5),850)}
+let pp=false;
+function go(n){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));document.getElementById('p'+n).classList.add('on');af=(n===2||n===3);if(n===2){bm(cv.width*.3,cv.height*.3);setTimeout(()=>bm(cv.width*.7,cv.height*.25),300)}if(n===1){pp=false;document.getElementById('cal').classList.remove('torn');document.getElementById('ln').style.height='55px'}}
+function tc(){sm();const c=document.getElementById('cal');if(c.classList.contains('torn'))return;c.classList.add('torn');setTimeout(()=>go(2),400)}
+function fp(){if(pp)return;pp=true;document.getElementById('ln').style.height='115px';pt(523.3,350);bm(cv.width/2,cv.height*.42,true);setTimeout(()=>go(5),850)}
 </script>
 </body>
 </html>

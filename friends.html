@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Happy New Year 2027 🎉</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent;font-family:'Mali',cursive,sans-serif}
+html,body{width:100%;height:100%;overflow:hidden;background:radial-gradient(circle at center,#1d2b64 0%,#0f172a 65%,#050814 100%);color:#fff;text-align:center}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:2}
+.mute{position:fixed;top:16px;right:16px;z-index:30;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);color:#fff;width:42px;height:42px;border-radius:50%;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.scr{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;z-index:10;opacity:0;pointer-events:none;transition:opacity .4s}
+.scr.on{opacity:1;pointer-events:auto}
+.top{font-size:24px;font-weight:700;margin-bottom:24px;text-shadow:0 0 12px rgba(255,255,255,.5)}
+.cal{width:230px;height:270px;background:#fff9eb;border-radius:18px;box-shadow:0 15px 35px rgba(0,0,0,.5);overflow:hidden;color:#333;cursor:pointer;transition:transform .45s,opacity .45s}
+.cal.torn{transform:translateY(140px) rotate(12deg);opacity:0}
+.ctop{height:58px;background:#ff6b6b;display:flex;justify-content:space-around;align-items:center}
+.ring{width:14px;height:26px;background:#ddd;border-radius:8px;border:2px solid #999;margin-top:-18px}
+.cm{color:#ff6b6b;font-size:16px;font-weight:700;margin-top:16px}
+.cd{font-size:88px;font-weight:700;line-height:1.05;color:#2b2d42}
+.cs{font-size:15px;color:#666;margin-top:2px}
+.cn{font-size:15px;color:#ff6b6b;font-weight:700;margin-top:6px}
+.hint{margin-top:22px;font-size:14px;color:rgba(255,255,255,.85);animation:p 1.8s infinite}
+@keyframes p{0%,100%{opacity:.5}50%{opacity:1}}
+.s1{font-size:38px;font-weight:700;color:#ffe66d;text-shadow:0 0 15px #ff9f1c}
+.s2{font-size:74px;font-weight:700;letter-spacing:4px;color:#fff7ae;text-shadow:0 0 20px #ffd700,0 0 40px #ff6b00;margin:8px 0 14px}
+.s3{font-size:22px;font-weight:700}
+.ht{font-size:58px;margin-bottom:14px;animation:b 1.4s infinite}
+@keyframes b{0%,100%{transform:scale(1)}30%{transform:scale(1.15)}}
+.gs{font-size:16px;color:#bae6fd;margin-bottom:10px}
+.gb{font-size:28px;font-weight:700;color:#ffd700;line-height:1.5;text-shadow:0 0 20px rgba(255,215,0,.8)}
+.pw{height:270px;display:flex;flex-direction:column;align-items:center;cursor:pointer;position:relative}
+.rim{width:104px;height:14px;background:linear-gradient(90deg,#ffd166,#fff,#ffd166);border-radius:10px;box-shadow:0 0 12px rgba(255,209,102,.8);z-index:2}
+.cone{width:96px;height:135px;background:repeating-linear-gradient(-35deg,#ff5d8f,#ff5d8f 14px,#ffd166 14px,#ffd166 24px,#4cc9f0 24px,#4cc9f0 34px);clip-path:polygon(0 0,100% 0,50% 100%);margin-top:-2px}
+.line{width:4px;height:52px;background:#ffe66d;transition:height .2s}
+.knob{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle,#fff,#ffd700);border:3px solid #ff9f1c;box-shadow:0 0 16px #ffd700;animation:p 1.2s infinite}
+.box{width:92%;max-width:360px;animation:u .8s ease-out}
+@keyframes u{from{transform:scaleY(.1);opacity:0}to{transform:scaleY(1);opacity:1}}
+.rod{height:18px;background:linear-gradient(90deg,#b07d3b,#e6b873,#b07d3b);border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.pap{background:#f7e4c6;color:#4a3219;padding:24px 20px;margin:0 10px;text-align:left;font-size:15.5px;line-height:1.85;max-height:55vh;overflow-y:auto;box-shadow:inset 0 0 20px rgba(160,110,50,.2)}
+.btn-re{margin-top:16px;padding:8px 20px;border-radius:20px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:#fff;font-size:14px;cursor:pointer}
+</style>
+</head>
+<body>
+<button class="mute" id="mb" onclick="tm()">🔊</button>
+<canvas id="fx"></canvas>
+<div class="scr on" id="p1" onclick="tc()"><div class="top">เฮ้ย มีอะไรให้ดู...</div><div class="cal" id="cal"><div class="ctop"><div class="ring"></div><div class="ring"></div></div><div class="cm">มกราคม 2027</div><div class="cd">1</div><div class="cs">วันศุกร์</div><div class="cn">ปีใหม่แล้วโว้ย ✨</div></div><div class="hint">🔊 แตะที่ปฏิทินเพื่อเปิดดูเลย ✨</div></div>
+<div class="scr" id="p2" onclick="go(3)"><div class="s1">Happy New Year</div><div class="s2">2027</div><div class="s3">สวัสดีปีใหม่นะทุกคน 🎆</div><div class="hint">แตะหน้าจอเพื่อไปต่อ ✨</div></div>
+<div class="scr" id="p3" onclick="go(4)"><div class="ht">🥳</div><div class="gs">ปี 2026 ที่ผ่านมา</div><div class="gb">ขอบคุณที่อยู่ด้วยกัน<br>มาตลอดทั้งปีนะ</div><div class="hint">แตะหน้าจอเพื่อไปต่อ ✨</div></div>
+<div class="scr" id="p4" onclick="fp()"><div class="top" style="font-size:20px;color:#ffe66d">แตะเพื่อจุดพลุฉลองเลย 🎉</div><div class="pw"><div class="rim"></div><div class="cone"></div><div class="line" id="ln"></div><div class="knob"></div></div><div class="hint">👆 แตะที่ปุ่มสีทองเลย ✨</div></div>
+<div class="scr" id="p5"><div class="top" style="font-size:18px;margin-bottom:12px;color:#ffd166">การ์ดอวยพรปีใหม่ 💌</div><div class="box"><div class="rod"></div><div class="pap"><p>สวัสดีปีใหม่ 2027 นะทุกคน ขอบคุณสำหรับทุกเรื่องราวดีๆ เสียงหัวเราะ และมิตรภาพในปี 2026 ที่ผ่านมา ขอให้ปีนี้เป็นปีที่ปังๆ ของทุกคน การงานราบรื่น เงินทองไหลมาเทมา สุขภาพแข็งแรง ไม่เจ็บไม่ป่วย คิดสิ่งใดขอให้สมหวังทุกอย่างเลยนะ 🎉✨</p></div><div class="rod"></div></div><div class="hint" style="margin-top:12px">👇 เลื่อนขึ้น-ลงในจดหมายเพื่ออ่านต่อ</div><button class="btn-re" onclick="go(1)">ดูอีกรอบ 💫</button></div>
+<script>
+let ac=null,mt=false,tmr=null,ni=0;
+const ml=[[523.3,380],[659.3,380],[587.3,380],[523.3,380],[587.3,550],[659.3,550],[587.3,380],[523.3,380],[493.9,380],[440,380],[493.9,550],[523.3,550],[493.9,380],[440,380],[392,380],[349.2,380],[392,550],[440,550],[392,380],[349.2,380],[329.6,380],[293.7,380],[329.6,550],[261.6,1100]];
+function pt(f,d){if(mt||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.15,ac.currentTime+.03);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d/1e3);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d/1e3+.05)}
+function sm(){if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();if(tmr)return;(function st(){const[f,d]=ml[ni%ml.length];pt(f,d*1.4);ni++;tmr=setTimeout(st,d)})()}
+function tm(){mt=!mt;document.getElementById('mb').innerText=mt?'🔇':'🔊';if(!mt)sm()}
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let ps=[],af=false;
+function rz(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',rz);rz();
+function bm(x,y,cf=false){const cs=['#ffd700','#ff6b6b','#4ecdc4','#ffe66d','#ff9ff3','#54a0ff','#fff'];for(let i=0;i<(cf?70:42);i++){const a=Math.random()*6.28,sp=Math.random()*(cf?7:4.5)+1.5;ps.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-(cf?2:0),a:1,c:cs[i%cs.length],s:cf?6:3,cf})}}
+(function lp(){cx.clearRect(0,0,cv.width,cv.height);for(let i=ps.length-1;i>=0;i--){let p=ps[i];p.x+=p.vx;p.y+=p.vy;p.vy+=p.cf?.12:.05;p.a-=.016;if(p.a<=0)ps.splice(i,1);else{cx.globalAlpha=p.a;cx.fillStyle=p.c;cx.beginPath();p.cf?cx.fillRect(p.x,p.y,p.s,p.s*1.5):cx.arc(p.x,p.y,p.s,0,7);cx.fill()}}requestAnimationFrame(lp)})();
+setInterval(()=>{if(af)bm(Math.random()*cv.width*.8+cv.width*.1,Math.random()*cv.height*.45+40)},1100);
+let pp=false;
+function go(n){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));document.getElementById('p'+n).classList.add('on');af=(n===2||n===3);if(n===2){bm(cv.width*.3,cv.height*.3);setTimeout(()=>bm(cv.width*.7,cv.height*.25),300)}if(n===1){pp=false;document.getElementById('cal').classList.remove('torn');document.getElementById('ln').style.height='52px'}}
+function tc(){sm();const c=document.getElementById('cal');if(c.classList.contains('torn'))return;c.classList.add('torn');setTimeout(()=>go(2),400)}
+function fp(){if(pp)return;pp=true;document.getElementById('ln').style.height='115px';pt(659.3,350);bm(cv.width/2,cv.height*.42,true);setTimeout(()=>go(5),850)}
+</script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy New Year 2027 🐶✨</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background: radial-gradient(circle at center, #2b1055 0%, #120428 60%, #070112 100%);
+            color: #ffffff;
+            font-family: 'Prompt', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            position: relative;
+        }
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+        .stars {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        .container {
+            z-index: 10;
+            padding: 25px;
+            max-width: 90%;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .fade-out {
+            opacity: 0;
+            transform: translateY(-15px);
+        }
+        .icon-bounce {
+            font-size: 70px;
+            margin-bottom: 15px;
+            display: inline-block;
+            filter: drop-shadow(0 0 20px rgba(255, 182, 193, 0.8));
+            animation: bounce 1.5s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-12px) scale(1.08); }
+        }
+        .sub-text {
+            font-size: 16px;
+            font-weight: 300;
+            color: #e0c3fc;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+        .main-text {
+            font-size: 30px;
+            font-weight: 700;
+            color: #ffd700;
+            line-height: 1.45;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.7), 0 0 30px rgba(255, 165, 0, 0.4);
+        }
+        .tap-hint {
+            position: absolute;
+            bottom: 45px;
+            font-size: 14px;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.65);
+            z-index: 10;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+        .floating-emoji {
+            position: absolute;
+            font-size: 24px;
+            pointer-events: none;
+            z-index: 20;
+            animation: floatUp 1.3s ease-out forwards;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 1; }
+            100% { transform: translateY(-110px) scale(1.4); opacity: 0; }
+        }
+    </style>
+</head>
+<body onclick="nextSlide(event)">
+
+    <div class="stars" id="stars"></div>
+    <canvas id="fireworks"></canvas>
+
+    <div class="container" id="content">
+        <div class="icon-bounce" id="icon">🐶</div>
+        <div class="sub-text" id="subText">ถึง... บี๋ (หมาเด็กของเค้า)</div>
+        <div class="main-text" id="mainText">ปี 2026 ที่ผ่านมา<br>ขอบคุณที่เข้ามาป่วนหัวใจนะ</div>
+    </div>
+
+    <div class="tap-hint" id="hint">แตะหน้าจอสิเจ้าหมาเด็ก 🐾</div>
+
+    <script>
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 70; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            const size = Math.random() * 2.5 + 1 + 'px';
+            star.style.width = size;
+            star.style.height = size;
+            star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+            starsContainer.appendChild(star);
+        }
+
+        const slides = [
+            {
+                icon: "🐶",
+                sub: "ถึง... บี๋ (หมาเด็กของเค้า)",
+                main: "ปี 2026 ที่ผ่านมา<br>ขอบคุณที่เข้ามาป่วนหัวใจนะ"
+            },
+            {
+                icon: "🤪",
+                sub: "ถึงบี๋จะชอบกวนตีนกันบ้าง...",
+                main: "เดี๋ยวดี เดี๋ยวแกล้ง<br>น่าตีที่สุดในโลกเลย!"
+            },
+            {
+                icon: "🥺",
+                sub: "แต่เอาจริงๆ นะ...",
+                main: "อยู่ด้วยแล้วโคตรสบายใจ<br>น่ารักและขี้อ้อนที่สุดเลย"
+            },
+            {
+                icon: "🦴",
+                sub: "ปี 2027 ที่กำลังจะถึงนี้",
+                main: "ขอให้บี๋เป็นเด็กดี ไม่ดื้อ<br>ตั้งใจทำงานและกินอิ่มนอนหลับนะ"
+            },
+            {
+                icon: "🎆",
+                sub: "Happy New Year 2027 🥳",
+                main: "อยู่กวนตีนและรักกัน<br>ไปนานๆ เลยนะบี๋ 💖"
+            }
+        ];
+
+        let currentIndex = 0;
+        let isAnimating = false;
+        let showFireworks = false;
+
+        function nextSlide(e) {
+            createFloatingEmoji(e.clientX, e.clientY);
+
+            if (isAnimating) return;
+            isAnimating = true;
+
+            const content = document.getElementById('content');
+            content.classList.add('fade-out');
+
+            setTimeout(() => {
+                currentIndex++;
+                if (currentIndex >= slides.length) {
+                    currentIndex = 0;
+                    showFireworks = false;
+                }
+
+                document.getElementById('icon').innerText = slides[currentIndex].icon;
+                document.getElementById('subText').innerText = slides[currentIndex].sub;
+                document.getElementById('mainText').innerHTML = slides[currentIndex].main;
+
+                if (currentIndex === slides.length - 1) {
+                    document.getElementById('hint').innerText = "แตะเพื่ออ่านอีกรอบ 🐶💫";
+                    showFireworks = true;
+                    launchFirework();
+                } else {
+                    document.getElementById('hint').innerText = "แตะหน้าจอสิเจ้าหมาเด็ก 🐾";
+                }
+
+                content.classList.remove('fade-out');
+                isAnimating = false;
+            }, 350);
+        }
+
+        function createFloatingEmoji(x, y) {
+            const el = document.createElement('div');
+            el.className = 'floating-emoji';
+            const emojis = ['🐶', '💖', '🐾', '🦴', '✨', '😜'];
+            el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            el.style.left = (x - 12) + 'px';
+            el.style.top = (y - 12) + 'px';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 1300);
+        }
+
+        const canvas = document.getElementById('fireworks');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let particles = [];
+
+        function launchFirework() {
+            if (!showFireworks) return;
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * (canvas.height * 0.5);
+            const colors = ['#ffd700', '#ff69b4', '#00ffff', '#ff4500', '#adff2f'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+
+            for (let i = 0; i < 40; i++) {
+                const angle = (Math.PI * 2 / 40) * i;
+                const speed = Math.random() * 4 + 1.5;
+                particles.push({
+                    x: x, y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    color: color
+                });
+            }
+            setTimeout(launchFirework, 800);
+        }
+
+        function animateFireworks() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.05;
+                p.alpha -= 0.015;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                } else {
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+            requestAnimationFrame(animateFireworks);
+        }
+        animateFireworks();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>

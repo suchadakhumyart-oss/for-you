@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Papa Kong ✨</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background: radial-gradient(circle at center, #2b1055 0%, #120428 60%, #070112 100%);
+            color: #ffffff;
+            font-family: 'Prompt', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            position: relative;
+        }
+        .stars {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        .container {
+            z-index: 10;
+            padding: 25px;
+            max-width: 90%;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .fade-out {
+            opacity: 0;
+            transform: translateY(-15px);
+        }
+        .heart-glow {
+            font-size: 65px;
+            margin-bottom: 15px;
+            display: inline-block;
+            filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.8));
+            animation: heartbeat 1.5s infinite;
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.12); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.08); }
+        }
+        .sub-text {
+            font-size: 16px;
+            font-weight: 300;
+            color: #e0c3fc;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+        .main-text {
+            font-size: 30px;
+            font-weight: 700;
+            color: #ffd700;
+            line-height: 1.45;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.7), 0 0 30px rgba(255, 165, 0, 0.4);
+        }
+        .tap-hint {
+            position: absolute;
+            bottom: 45px;
+            font-size: 14px;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.6);
+            z-index: 10;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+        .floating-heart {
+            position: absolute;
+            font-size: 22px;
+            pointer-events: none;
+            z-index: 20;
+            animation: floatUp 1.5s ease-out forwards;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 1; }
+            100% { transform: translateY(-120px) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body onclick="nextSlide(event)">
+
+    <div class="stars" id="stars"></div>
+
+    <div class="container" id="content">
+        <div class="heart-glow" id="icon">✨</div>
+        <div class="sub-text" id="subText">ส่งท้ายปี 2026</div>
+        <div class="main-text" id="mainText">ดีใจที่ได้รู้จัก<br>และมีพี่ก้องเข้ามาในชีวิตนะ</div>
+    </div>
+
+    <div class="tap-hint" id="hint">แตะหน้าจอเพื่อไปต่อ ✨</div>
+
+    <script>
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 70; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            const size = Math.random() * 2.5 + 1 + 'px';
+            star.style.width = size;
+            star.style.height = size;
+            star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+            starsContainer.appendChild(star);
+        }
+
+        const slides = [
+            {
+                icon: "✨",
+                sub: "ส่งท้ายปี 2026",
+                main: "ดีใจที่ได้รู้จัก<br>และมีพี่ก้องเข้ามาในชีวิตนะ"
+            },
+            {
+                icon: "🔋",
+                sub: "รู้ไหมว่า...",
+                main: "แค่ได้อยู่ใกล้ๆ พี่ก้อง<br>แอนก็เหมือนได้ชาร์จแบตแล้ว"
+            },
+            {
+                icon: "🤍",
+                sub: "ขอบคุณนะคะ",
+                main: "ที่ตั้งใจทำงานหนัก<br>และเป็นพื้นที่สบายใจให้กันเสมอ"
+            },
+            {
+                icon: "🌟",
+                sub: "ปี 2027 ที่กำลังจะถึงนี้",
+                main: "ขอให้พี่ก้องงานปัง เฮงๆ<br>และมีรอยยิ้มเยอะๆ ในทุกวัน"
+            },
+            {
+                icon: "🥰",
+                sub: "Happy New Year 2027",
+                main: "สวัสดีปีใหม่นะคะ<br>ป๊ะป๋าก้องคนเก่ง 🤍✨"
+            }
+        ];
+
+        let currentIndex = 0;
+        let isAnimating = false;
+
+        function nextSlide(e) {
+            createHeart(e.clientX, e.clientY);
+
+            if (isAnimating) return;
+            isAnimating = true;
+
+            const content = document.getElementById('content');
+            content.classList.add('fade-out');
+
+            setTimeout(() => {
+                currentIndex++;
+                if (currentIndex >= slides.length) {
+                    currentIndex = 0;
+                }
+
+                document.getElementById('icon').innerText = slides[currentIndex].icon;
+                document.getElementById('subText').innerText = slides[currentIndex].sub;
+                document.getElementById('mainText').innerHTML = slides[currentIndex].main;
+
+                if (currentIndex === slides.length - 1) {
+                    document.getElementById('hint').innerText = "แตะเพื่อดูอีกรอบ 💫";
+                } else {
+                    document.getElementById('hint').innerText = "แตะหน้าจอเพื่อไปต่อ ✨";
+                }
+
+                content.classList.remove('fade-out');
+                isAnimating = false;
+            }, 400);
+        }
+
+        function createHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            const emojis = ['💖', '✨', '💛', '🥰', '🤍'];
+            heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            heart.style.left = (x - 10) + 'px';
+            heart.style.top = (y - 10) + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 1500);
+        }
+    </script>
+</body>
+</html>

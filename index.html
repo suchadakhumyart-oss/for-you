@@ -4,11 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Happy New Year 2027 ✨</title>
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
-html,body{width:100%;height:100%;overflow:hidden;font-family:'Mali',cursive,sans-serif;background:radial-gradient(circle at center,#25104d 0%,#12052b 65%,#070114 100%);color:#fff;text-align:center}
+*{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent;font-family:'Mali',cursive,sans-serif}
+html,body{width:100%;height:100%;overflow:hidden;background:radial-gradient(circle at center,#25104d 0%,#12052b 65%,#070114 100%);color:#fff;text-align:center}
 canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.mute-btn{position:fixed;top:16px;right:16px;z-index:30;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff;width:42px;height:42px;border-radius:50%;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(4px)}
 .screen{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;z-index:10;opacity:0;pointer-events:none;transition:opacity .5s ease}
 .screen.active{opacity:1;pointer-events:auto}
 .title-top{font-size:24px;font-weight:700;margin-bottom:24px;text-shadow:0 0 12px rgba(255,255,255,.5)}
@@ -42,9 +45,9 @@ canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-
 </style>
 </head>
 <body>
+<button class="mute-btn" id="mBtn" onclick="toggleMute()">🔊</button>
 <canvas id="fx"></canvas>
 
-<!-- หน้า 1: ปฏิทิน -->
 <div class="screen active" id="s1">
   <div class="title-top">มีอะไรอยากให้ดู...</div>
   <div class="calendar" id="cal">
@@ -54,10 +57,9 @@ canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-
     <div class="cal-sub">วันศุกร์</div>
     <div class="cal-note">ปีใหม่แล้วนะคะ ✨</div>
   </div>
-  <div class="hint">👆 รูดฉีกปฏิทินลงมาเลย (หรือแตะ)</div>
+  <div class="hint">🔊 เปิดเสียงด้วยนะ แล้วรูดฉีกปฏิทินลงมาเลย</div>
 </div>
 
-<!-- หน้า 2: Happy New Year 2027 -->
 <div class="screen" id="s2" onclick="go(3)">
   <div class="hny-script">Happy New Year</div>
   <div class="hny-2027">2027</div>
@@ -65,7 +67,6 @@ canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-
   <div class="hint">แตะเพื่อไปต่อ ✨</div>
 </div>
 
-<!-- หน้า 3: ข้อความเรืองแสง -->
 <div class="screen" id="s3" onclick="go(4)">
   <div class="heart-icon">🤍</div>
   <div class="glow-small">ปี 2026 ที่ผ่านมา</div>
@@ -73,7 +74,6 @@ canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-
   <div class="hint">แตะเพื่อไปต่อ ✨</div>
 </div>
 
-<!-- หน้า 4: ดึงเชือกพลุ -->
 <div class="screen" id="s4">
   <div class="title-top" style="font-size:20px;color:#ffe66d">ดึงเชือกลงมาเลย 🎉</div>
   <div class="popper-wrap" id="popper">
@@ -84,7 +84,6 @@ canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-
   <div class="hint">👇 ลากปุ่มสีทองลงมา (หรือแตะ)</div>
 </div>
 
-<!-- หน้า 5: จดหมาย -->
 <div class="screen" id="s5" onclick="go(1)">
   <div class="title-top" style="font-size:18px;margin-bottom:12px;color:#ffd166">มีจดหมายมาด้วยนะ 💌</div>
   <div class="scroll-box">
@@ -99,6 +98,42 @@ canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-
 </div>
 
 <script>
+let actx=null,muted=false,musicTimer=null,noteIdx=0;
+const melody=[
+  [261.6,500],[349.2,750],[349.2,250],[349.2,500],[440.0,500],
+  [392.0,750],[349.2,250],[392.0,500],[440.0,500],
+  [349.2,750],[349.2,250],[440.0,500],[523.3,500],
+  [587.3,1200],[587.3,400],[523.3,750],[440.0,250],[440.0,500],[349.2,500],
+  [392.0,750],[349.2,250],[392.0,500],[440.0,500],
+  [349.2,750],[293.7,250],[293.7,500],[261.6,500],[349.2,1200]
+];
+function playTone(freq,dur){
+  if(muted||!actx)return;
+  const o=actx.createOscillator(),g=actx.createGain();
+  o.type='sine';o.frequency.value=freq;
+  g.gain.setValueAtTime(0.001,actx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.14,actx.currentTime+0.03);
+  g.gain.exponentialRampToValueAtTime(0.0001,actx.currentTime+dur/1000);
+  o.connect(g);g.connect(actx.destination);
+  o.start();o.stop(actx.currentTime+dur/1000+0.05);
+}
+function startMusic(){
+  if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();
+  if(actx.state==='suspended')actx.resume();
+  if(musicTimer)return;
+  function step(){
+    const[f,d]=melody[noteIdx%melody.length];
+    playTone(f,d*1.15);noteIdx++;
+    musicTimer=setTimeout(step,d);
+  }
+  step();
+}
+function toggleMute(){
+  muted=!muted;
+  document.getElementById('mBtn').innerText=muted?'🔇':'🔊';
+  if(!muted)startMusic();
+}
+
 const canvas=document.getElementById('fx'),ctx=canvas.getContext('2d');
 let parts=[],autoFire=false;
 function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
@@ -132,9 +167,9 @@ function go(n){
 }
 
 const cal=document.getElementById('cal');let sy=0;
-cal.addEventListener('touchstart',e=>sy=e.touches[0].clientY);
+cal.addEventListener('touchstart',e=>{sy=e.touches[0].clientY;startMusic()});
 cal.addEventListener('touchmove',e=>{if(e.touches[0].clientY-sy>40)tearCal()});
-cal.addEventListener('click',tearCal);
+cal.addEventListener('click',()=>{startMusic();tearCal()});
 function tearCal(){
   if(cal.classList.contains('torn'))return;
   cal.classList.add('torn');setTimeout(()=>go(2),450);
@@ -148,12 +183,3 @@ popper.addEventListener('touchmove',e=>{
   if(d>55&&!popped)firePopper();
 });
 popper.addEventListener('click',firePopper);
-function firePopper(){
-  if(popped)return;popped=true;
-  sLine.style.height='125px';
-  boom(canvas.width/2,canvas.height*.42,true);
-  setTimeout(()=>go(5),900);
-}
-</script>
-</body>
-</html>

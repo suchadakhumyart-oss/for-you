@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Happy New Year 2027 ก๊วนแบด 🏸</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent;font-family:'Mali',cursive,sans-serif}
+html,body{width:100%;height:100%;overflow:hidden;background:radial-gradient(circle at center,#0f5132 0%,#062c1e 65%,#02140d 100%);color:#fff;text-align:center}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:2}
+.mute{position:fixed;top:16px;right:16px;z-index:30;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);color:#fff;width:42px;height:42px;border-radius:50%;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.scr{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;z-index:10;opacity:0;pointer-events:none;transition:opacity .4s}
+.scr.on{opacity:1;pointer-events:auto}
+.top{font-size:24px;font-weight:700;margin-bottom:20px;text-shadow:0 0 12px rgba(255,255,255,.5)}
+.cal{width:230px;height:270px;background:#fff9eb;border-radius:18px;box-shadow:0 15px 35px rgba(0,0,0,.5);overflow:hidden;color:#333;cursor:pointer;transition:transform .45s,opacity .45s}
+.cal.torn{transform:translateY(140px) rotate(12deg);opacity:0}
+.ctop{height:58px;background:#10b981;display:flex;justify-content:space-around;align-items:center}
+.ring{width:14px;height:26px;background:#ddd;border-radius:8px;border:2px solid #999;margin-top:-18px}
+.cm{color:#059669;font-size:16px;font-weight:700;margin-top:16px}
+.cd{font-size:88px;font-weight:700;line-height:1.05;color:#1f2937}
+.cs{font-size:15px;color:#666;margin-top:2px}
+.cn{font-size:15px;color:#059669;font-weight:700;margin-top:6px}
+.hint{margin-top:22px;font-size:14px;color:rgba(255,255,255,.85);animation:p 1.8s infinite}
+@keyframes p{0%,100%{opacity:.5}50%{opacity:1}}
+.s1{font-size:36px;font-weight:700;color:#ffe66d;text-shadow:0 0 15px #ff9f1c}
+.s2{font-size:72px;font-weight:700;letter-spacing:4px;color:#fff7ae;text-shadow:0 0 20px #ffd700,0 0 40px #10b981;margin:6px 0 12px}
+.s3{font-size:21px;font-weight:700}
+.court-card{width:310px;max-width:92%;background:#15803d;border:4px solid #fff;border-radius:18px;padding:12px 10px 6px;box-shadow:0 12px 30px rgba(0,0,0,.5);margin-bottom:14px}
+.gs{font-size:15px;color:#a7f3d0;margin-bottom:6px}
+.gb{font-size:24px;font-weight:700;color:#fde047;line-height:1.45;text-shadow:0 0 15px rgba(253,224,71,.7)}
+.shuttle-btn{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#fef08a,#f59e0b);border:4px solid #fff;box-shadow:0 0 25px rgba(253,224,71,.8);display:flex;align-items:center;justify-content:center;font-size:54px;cursor:pointer;animation:b 1.2s infinite}
+@keyframes b{0%,100%{transform:scale(1)}30%{transform:scale(1.14) rotate(-10deg)}}
+.box{width:92%;max-width:360px;animation:u .8s ease-out}
+@keyframes u{from{transform:scaleY(.1);opacity:0}to{transform:scaleY(1);opacity:1}}
+.rod{height:18px;background:linear-gradient(90deg,#b07d3b,#e6b873,#b07d3b);border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.pap{background:#f7e4c6;color:#4a3219;padding:22px 18px;margin:0 10px;text-align:left;font-size:15.5px;line-height:1.85;max-height:55vh;overflow-y:auto;box-shadow:inset 0 0 20px rgba(160,110,50,.2)}
+.btn-re{margin-top:16px;padding:8px 20px;border-radius:20px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:#fff;font-size:14px;cursor:pointer}
+</style>
+</head>
+<body>
+<button class="mute" id="mb" onclick="tm()">🔊</button>
+<canvas id="fx"></canvas>
+
+<div class="scr on" id="p1" onclick="tc()">
+  <div class="top">ชาวก๊วนแบด มีอะไรให้ดู 🏸</div>
+  <div class="cal" id="cal"><div class="ctop"><div class="ring"></div><div class="ring"></div></div><div class="cm">มกราคม 2027</div><div class="cd">1</div><div class="cs">วันศุกร์</div><div class="cn">ปีใหม่แล้วนะทุกคน ✨</div></div>
+  <div class="hint">🔊 แตะที่ปฏิทินเพื่อเปิดดูเลย ✨</div>
+</div>
+
+<div class="scr" id="p2" onclick="go(3)">
+  <div class="s1">Happy New Year</div>
+  <div class="s2">2027</div>
+  <div class="s3">สวัสดีปีใหม่ชาวก๊วนแบดทุกคน 🎆</div>
+  <div class="hint">แตะหน้าจอเพื่อไปต่อ ✨</div>
+</div>
+
+<div class="scr" id="p3" onclick="go(4)">
+  <div class="court-card">
+    <svg viewBox="0 0 300 175" width="100%">
+      <rect x="8" y="8" width="284" height="159" rx="10" fill="#16a34a" stroke="#fff" stroke-width="3"/>
+      <line x1="150" y1="8" x2="150" y2="167" stroke="#fff" stroke-width="2" stroke-dasharray="5,4"/>
+      <line x1="8" y1="138" x2="292" y2="138" stroke="#fff" stroke-width="2.5"/>
+      <!-- นักแบดชาย (ซ้าย) -->
+      <circle cx="82" cy="72" r="18" fill="#fed7aa"/>
+      <path d="M64 68 Q82 46 100 68 Q94 56 82 56 Q70 56 64 68" fill="#1e293b"/>
+      <circle cx="77" cy="72" r="2.2" fill="#1e293b"/><circle cx="88" cy="72" r="2.2" fill="#1e293b"/>
+      <path d="M78 79 Q82 83 87 79" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <rect x="67" y="91" width="30" height="36" rx="10" fill="#38bdf8"/>
+      <rect x="70" y="125" width="10" height="16" rx="4" fill="#1e293b"/><rect x="84" y="125" width="10" height="16" rx="4" fill="#1e293b"/>
+      <line x1="97" y1="100" x2="118" y2="78" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
+      <line x1="118" y1="78" x2="132" y2="62" stroke="#e2e8f0" stroke-width="2.5"/>
+      <ellipse cx="137" cy="54" rx="9" ry="12" transform="rotate(38 137 54)" fill="rgba(255,255,255,.3)" stroke="#facc15" stroke-width="2.5"/>
+      <!-- นักแบดหญิง (ขวา) -->
+      <circle cx="218" cy="74" r="17" fill="#fed7aa"/>
+      <path d="M201 72 Q218 48 235 72 L239 94 Q218 88 197 94 Z" fill="#3f2e21"/>
+      <circle cx="218" cy="74" r="16" fill="#fed7aa"/>
+      <path d="M202 70 Q218 54 234 70" fill="#3f2e21"/>
+      <circle cx="213" cy="74" r="2.2" fill="#1e293b"/><circle cx="224" cy="74" r="2.2" fill="#1e293b"/>
+      <circle cx="209" cy="78" r="2.5" fill="#fb7185" opacity=".7"/><circle cx="228" cy="78" r="2.5" fill="#fb7185" opacity=".7"/>
+      <path d="M214 81 Q218 85 223 81" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M205 92 L231 92 L235 126 L201 126 Z" fill="#fb7185"/>
+      <rect x="208" y="126" width="8" height="15" rx="4" fill="#fed7aa"/><rect x="220" y="126" width="8" height="15" rx="4" fill="#fed7aa"/>
+      <line x1="204" y1="100" x2="184" y2="78" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
+      <line x1="184" y1="78" x2="170" y2="62" stroke="#e2e8f0" stroke-width="2.5"/>
+      <ellipse cx="165" cy="54" rx="9" ry="12" transform="rotate(-38 165 54)" fill="rgba(255,255,255,.3)" stroke="#facc15" stroke-width="2.5"/>
+      <!-- ลูกขนไก่ลอยกลางอากาศ -->
+      <path d="M136 32 Q150 20 164 32" stroke="#fef08a" stroke-width="2" fill="none" stroke-dasharray="3,3"/>
+      <polygon points="150,35 143,23 157,23" fill="#fff"/>
+      <circle cx="150" cy="36" r="4" fill="#ef4444"/>
+    </svg>
+  </div>
+  <div class="gs">ปี 2026 ที่ผ่านมาแข็งแรงกันทุกคน</div>
+  <div class="gb">ปีหน้าก็มาตีแบด<br>สุขภาพดีด้วยกันต่อนะ 💪✨</div>
+  <div class="hint">แตะหน้าจอเพื่อไปต่อ ✨</div>
+</div>
+
+<div class="scr" id="p4" onclick="fp()">
+  <div class="top" style="font-size:21px;color:#fde047">แตะตบลูกขนไก่ฉลองปีใหม่ 🎉</div>
+  <div class="shuttle-btn">🏸</div>
+  <div class="hint">👆 แตะที่ไม้แบดเพื่อหวดลูกเลย ✨</div>
+</div>
+
+<div class="scr" id="p5">
+  <div class="top" style="font-size:18px;margin-bottom:12px;color:#fde047">การ์ดอวยพรชาวก๊วนแบด 💌</div>
+  <div class="box"><div class="rod"></div><div class="pap"><p>สวัสดีปีใหม่ 2027 นะทุกคน ขอบคุณที่ชวนกันมาออกกำลังกาย สร้างเสียงหัวเราะ และมิตรภาพดีๆ ในคอร์ตตลอดปี 2026 ที่ผ่านมา ปีใหม่นี้ขอให้ชาวก๊วนทุกคนสุขภาพร่างกายแข็งแรง ฟิตเปรี๊ยะ ไม่มีอาการบาดเจ็บ ตีแบดสนุกทุกแมตช์ การงานราบรื่น เงินทองไหลมาเทมา สมหวังในทุกสิ่งที่ตั้งใจ แล้วปีหน้ามาสุขภาพดีไปด้วยกันต่อยาวๆ เลยนะ 🏸🎉✨</p></div><div class="rod"></div></div>
+  <div class="hint" style="margin-top:12px">👇 เลื่อนขึ้น-ลงในจดหมายเพื่ออ่านต่อ</div>
+  <button class="btn-re" onclick="go(1)">ดูอีกรอบ 💫</button>
+</div>
+
+<script>
+let ac=null,mt=false,tmr=null,ni=0;
+const ml=[[523.3,380],[659.3,380],[587.3,380],[523.3,380],[587.3,550],[659.3,550],[587.3,380],[523.3,380],[493.9,380],[440,380],[493.9,550],[523.3,550],[493.9,380],[440,380],[392,380],[349.2,380],[392,550],[440,550],[392,380],[349.2,380],[329.6,380],[293.7,380],[329.6,550],[261.6,1100]];
+function pt(f,d){if(mt||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.15,ac.currentTime+.03);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d/1e3);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d/1e3+.05)}
+function sm(){if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();if(tmr)return;(function st(){const[f,d]=ml[ni%ml.length];pt(f,d*1.4);ni++;tmr=setTimeout(st,d)})()}
+function tm(){mt=!mt;document.getElementById('mb').innerText=mt?'🔇':'🔊';if(!mt)sm()}
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let ps=[],af=false;
+function rz(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',rz);rz();
+function bm(x,y,cf=false){const cs=['#fde047','#34d399','#60a5fa','#fb7185','#a78bfa','#fff'];for(let i=0;i<(cf?70:42);i++){const a=Math.random()*6.28,sp=Math.random()*(cf?7:4.5)+1.5;ps.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-(cf?2:0),a:1,c:cs[i%cs.length],s:cf?6:3,cf})}}

@@ -4,9 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Happy New Year 2027 ✨</title>
-<link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link href="https://googleapis.com" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mali" rel="stylesheet"> 
 <style>
 *{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent;font-family:'Mali',cursive,sans-serif}
 html,body{width:100%;height:100%;overflow:hidden;background:radial-gradient(circle at center,#25104d 0%,#12052b 65%,#070114 100%);color:#fff;text-align:center}
@@ -183,3 +181,13 @@ popper.addEventListener('touchmove',e=>{
   if(d>55&&!popped)firePopper();
 });
 popper.addEventListener('click',firePopper);
+function firePopper(){
+  if(popped)return;popped=true;
+  sLine.style.height='125px';
+  playTone(587.3,350);
+  boom(canvas.width/2,canvas.height*.42,true);
+  setTimeout(()=>go(5),900);
+}
+</script>
+</body>
+</html>

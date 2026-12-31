@@ -12,23 +12,23 @@ canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none
 .stars{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .star{position:absolute;background:#fff;border-radius:50%;animation:twinkle var(--duration) infinite ease-in-out}
 @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
-.container{z-index:10;padding:20px;max-width:92%;transition:opacity .4s ease,transform .4s ease}
+.container{z-index:10;padding:18px;max-width:92%;transition:opacity .4s ease,transform .4s ease}
 .fade-out{opacity:0;transform:translateY(-15px)}
 .icon-bounce{font-size:65px;margin-bottom:12px;display:inline-block;filter:drop-shadow(0 0 20px rgba(255,182,193,.8));animation:bounce 1.5s infinite}
 @keyframes bounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.08)}}
-.sub-text{font-size:16px;font-weight:300;color:#e0c3fc;margin-bottom:10px;letter-spacing:.5px}
-.main-text{font-size:25px;font-weight:700;color:#ffd700;line-height:1.45;text-shadow:0 0 15px rgba(255,215,0,.7),0 0 30px rgba(255,165,0,.4)}
-.calendar-box{display:none;width:140px;height:150px;background:#fff;border-radius:16px;margin:0 auto 18px;box-shadow:0 10px 25px rgba(0,0,0,.5),0 0 25px rgba(46,213,115,.6);overflow:hidden;position:relative;color:#222;animation:popIn .5s cubic-bezier(.175,.885,.32,1.275)}
+.sub-text{font-size:15px;font-weight:300;color:#e0c3fc;margin-bottom:8px;letter-spacing:.5px}
+.main-text{font-size:23px;font-weight:700;color:#ffd700;line-height:1.45;text-shadow:0 0 15px rgba(255,215,0,.7),0 0 30px rgba(255,165,0,.4)}
+.calendar-box{display:none;width:115px;height:122px;background:#fff;border-radius:14px;margin:0 auto 14px;box-shadow:0 8px 20px rgba(0,0,0,.5),0 0 20px rgba(46,213,115,.6);overflow:hidden;position:relative;color:#222;animation:popIn .5s cubic-bezier(.175,.885,.32,1.275)}
 @keyframes popIn{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
-.calendar-header{background:#2ed573;color:#fff;font-size:16px;font-weight:700;padding:8px 0;letter-spacing:1px}
-.calendar-day{font-size:54px;font-weight:700;line-height:1.1;margin-top:6px;color:#2f3542}
-.calendar-year{font-size:16px;font-weight:700;color:#2ed573}
-.pull-cord-wrapper{display:none;flex-direction:column;align-items:center;margin-top:15px;cursor:pointer;z-index:15}
-.cord-line{width:4px;height:55px;background:repeating-linear-gradient(45deg,#ffd700,#ffd700 5px,#ff4757 5px,#ff4757 10px);border-radius:2px;transition:height .2s ease}
-.cord-handle{background:linear-gradient(135deg,#ff4757,#ff6b81);color:#fff;padding:10px 22px;border-radius:30px;font-size:16px;font-weight:700;box-shadow:0 0 20px rgba(255,71,87,.8);animation:wiggle 1.2s infinite}
-.pull-cord-wrapper:active .cord-line{height:85px}
+.calendar-header{background:#2ed573;color:#fff;font-size:14px;font-weight:700;padding:6px 0;letter-spacing:1px}
+.calendar-day{font-size:44px;font-weight:700;line-height:1.05;margin-top:4px;color:#2f3542}
+.calendar-year{font-size:14px;font-weight:700;color:#2ed573}
+.pull-cord-wrapper{display:none;flex-direction:column;align-items:center;margin-top:10px;cursor:pointer;z-index:15}
+.cord-line{width:4px;height:40px;background:repeating-linear-gradient(45deg,#ffd700,#ffd700 5px,#ff4757 5px,#ff4757 10px);border-radius:2px;transition:height .2s ease}
+.cord-handle{background:linear-gradient(135deg,#ff4757,#ff6b81);color:#fff;padding:9px 20px;border-radius:30px;font-size:15px;font-weight:700;box-shadow:0 0 20px rgba(255,71,87,.8);animation:wiggle 1.2s infinite}
+.pull-cord-wrapper:active .cord-line{height:65px}
 @keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
-.tap-hint{position:absolute;bottom:35px;font-size:14px;font-weight:300;color:rgba(255,255,255,.65);z-index:10;animation:pulse 2s infinite}
+.tap-hint{position:absolute;bottom:28px;font-size:13px;font-weight:300;color:rgba(255,255,255,.65);z-index:10;animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
 .floating-emoji{position:absolute;font-size:24px;pointer-events:none;z-index:20;animation:floatUp 1.3s ease-out forwards}
 @keyframes floatUp{0%{transform:translateY(0) scale(.8);opacity:1}100%{transform:translateY(-110px) scale(1.4);opacity:0}}
@@ -59,8 +59,7 @@ const slides=[
 {type:"normal",icon:"🐶",sub:"ถึง... บี๋ (เจ้าหมาเด็ก)",main:"ปี 2026 ที่ผ่านมา<br>ขอบคุณที่เข้ามาป่วนให้มีสีสันนะ"},
 {type:"normal",icon:"🐱",sub:"ถึงบี๋จะชอบกวนตีนเก่ง...",main:"แต่เค้าก็ร๊ากกก<br>(แมวของบี๋น้า)"},
 {type:"normal",icon:"🥺",sub:"แต่เอาจริงๆ นะ...",main:"เราไม่ได้เบื่อเธอเลยนะ บางทีเราแค่หงุดหงิดอารมณ์แปรปรวน และต้องการพื้นที่ส่วนตัว (กรงขัง) ในวันนั้นของเดือน 😂"},
-{type:"calendar",icon:"",sub:"ปี 2027 ที่กำลังจะถึงนี้",main:"ขอให้บี๋ไม่ดื้อ งานปังๆ เงินไหลมา มีเงินเก็บเยอะๆ กินอิ่มนอนหลับ สุขภาพแข็งแรง อย่าลืมไปออกกำลังกายบ้างนะ"},
-{type:"firework",icon:"🥳",sub:"Happy New Year 2027 🥳",main:"อยู่กวนตีนไปแบบนี้เรื่อยๆ เลยน้าบี๋ ✨"}
+{type:"finale",sub:"Happy New Year 2027 🥳",main:"ขอให้บี๋ไม่ดื้อ งานปังๆ เงินไหลมา มีเงินเก็บเยอะๆ กินอิ่มนอนหลับ สุขภาพแข็งแรง อย่าลืมไปออกกำลังกายบ้างนะ อยู่กวนตีนไปแบบนี้เรื่อยๆ เลยน้าบี๋ ✨"}
 ];
 let currentIndex=0,isAnimating=false,fireworksActive=false;
 function handleScreenClick(e){
@@ -79,8 +78,7 @@ document.getElementById('subText').innerText=cur.sub;
 document.getElementById('mainText').innerHTML=cur.main;
 iconEl.style.display='none';calEl.style.display='none';cordEl.style.display='none';
 if(cur.type==="normal"){iconEl.style.display='inline-block';iconEl.innerText=cur.icon;hintEl.innerText="แตะหน้าจอสิเจ้าหมาเด็ก 🐾"}
-else if(cur.type==="calendar"){calEl.style.display='block';hintEl.innerText="แตะหน้าจอเพื่อไปหน้าสุดท้าย ✨"}
-else if(cur.type==="firework"){iconEl.style.display='inline-block';iconEl.innerText=cur.icon;cordEl.style.display='flex';hintEl.innerText="ดึงเชือกด้านบนเพื่อจุดพลุฉลอง! 🎆"}
+else if(cur.type==="finale"){calEl.style.display='block';cordEl.style.display='flex';hintEl.innerText="ดึงเชือกด้านบนเพื่อจุดพลุฉลอง! 🎆"}
 }
 function pullFireworkCord(e){
 e.stopPropagation();fireworksActive=true;launchFireworkBurst();launchFireworkBurst();
